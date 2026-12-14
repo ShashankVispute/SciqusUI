@@ -5,8 +5,8 @@ import { ChevronDown, Menu, X, ArrowUpRight } from 'lucide-react';
 interface NavbarProps {
   onBookDemo: (topic?: string) => void;
   onWatchVideo: () => void;
-  onNavigateHome: (sectionId?: string) => void;
-  onOpenSolutions: (industry?: string) => void;
+  onNavigateHome: (sectionId?: string, label?: string) => void;
+  onOpenSolutions: (industry?: string, label?: string) => void;
   currentView: 'home' | 'solutions';
 }
 
@@ -53,16 +53,16 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
 
-  const handleHomeNav = (sectionId?: string) => {
+  const handleHomeNav = (sectionId?: string, label?: string) => {
     setOpenDropdown(null);
     setMobileOpen(false);
-    onNavigateHome(sectionId);
+    onNavigateHome(sectionId, label);
   };
 
-  const handleSolutionsNav = (industry?: string) => {
+  const handleSolutionsNav = (industry?: string, label?: string) => {
     setOpenDropdown(null);
     setMobileOpen(false);
-    onOpenSolutions(industry);
+    onOpenSolutions(industry, label);
   };
 
   return (
@@ -96,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-7 lg:gap-9">
           <button
-            onClick={() => handleHomeNav('ams-overview')}
+            onClick={() => handleHomeNav('ams-overview', 'Sciqus AMS')}
             className="text-[13.5px] font-medium text-white/85 hover:text-white transition-colors cursor-pointer"
           >
             AMS
@@ -107,9 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onMouseEnter={() => setOpenDropdown('products')}
           >
             <button
-              onClick={() =>
-                setOpenDropdown(openDropdown === 'products' ? null : 'products')
-              }
+              onClick={() => handleHomeNav('portals-section', 'Other Products')}
               className="inline-flex items-center gap-1 text-[13.5px] font-medium text-white/85 hover:text-white transition-colors cursor-pointer py-4"
             >
               Other Products
@@ -134,8 +132,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                       key={item.label}
                       onClick={() =>
                         item.action === 'solutions'
-                          ? handleSolutionsNav()
-                          : handleHomeNav(item.target)
+                          ? handleSolutionsNav(undefined, item.label)
+                          : handleHomeNav(item.target, item.label)
                       }
                       className="flex w-full items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-[13px] font-medium text-white/85 hover:bg-[#0B1CFF] hover:text-white transition-colors cursor-pointer"
                     >
@@ -153,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onMouseEnter={() => setOpenDropdown('solutions')}
           >
             <button
-              onClick={() => handleSolutionsNav()}
+              onClick={() => handleSolutionsNav(undefined, 'Solutions')}
               className={`inline-flex items-center gap-1 text-[13.5px] font-medium transition-colors cursor-pointer py-4 ${
                 currentView === 'solutions'
                   ? 'text-[#7AA2FF]'
@@ -180,7 +178,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {SOLUTION_LINKS.map((item) => (
                     <button
                       key={item.label}
-                      onClick={() => handleSolutionsNav(item.industry)}
+                      onClick={() => handleSolutionsNav(item.industry, item.label)}
                       className="flex w-full items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-[13px] font-medium text-white/85 hover:bg-[#0B1CFF] hover:text-white transition-colors cursor-pointer"
                     >
                       <span>{item.label}</span>
@@ -193,14 +191,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <button
-            onClick={() => handleHomeNav('metrics-section')}
+            onClick={() => handleHomeNav('metrics-section', 'Retention Metrics')}
             className="text-[13.5px] font-medium text-white/85 hover:text-white transition-colors cursor-pointer"
           >
             Metrics
           </button>
 
           <button
-            onClick={() => handleHomeNav('contact-section')}
+            onClick={() => handleHomeNav('contact-section', 'About & Contact')}
             className="text-[13.5px] font-medium text-white/85 hover:text-white transition-colors cursor-pointer"
           >
             About
@@ -240,7 +238,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <div className="px-4 py-5 space-y-2">
               <button
-                onClick={() => handleHomeNav('ams-overview')}
+                onClick={() => handleHomeNav('ams-overview', 'Sciqus AMS')}
                 className="block w-full text-left rounded-lg px-3 py-2.5 text-sm font-medium text-white hover:bg-white/10"
               >
                 AMS Overview
@@ -276,8 +274,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                           key={p.label}
                           onClick={() =>
                             p.action === 'solutions'
-                              ? handleSolutionsNav()
-                              : handleHomeNav(p.target)
+                              ? handleSolutionsNav(undefined, p.label)
+                              : handleHomeNav(p.target, p.label)
                           }
                           className="block w-full text-left rounded-md px-3 py-2 text-xs text-white/75 hover:text-white"
                         >
@@ -315,7 +313,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       className="pl-4 space-y-1 overflow-hidden"
                     >
                       <button
-                        onClick={() => handleSolutionsNav()}
+                        onClick={() => handleSolutionsNav(undefined, 'Solutions')}
                         className="block w-full text-left rounded-md px-3 py-2 text-xs font-semibold text-[#7AA2FF]"
                       >
                         All Employee Portal Solutions
@@ -323,7 +321,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       {SOLUTION_LINKS.map((s) => (
                         <button
                           key={s.label}
-                          onClick={() => handleSolutionsNav(s.industry)}
+                          onClick={() => handleSolutionsNav(s.industry, s.label)}
                           className="block w-full text-left rounded-md px-3 py-2 text-xs text-white/75 hover:text-white"
                         >
                           {s.label}
@@ -335,7 +333,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
 
               <button
-                onClick={() => handleHomeNav('contact-section')}
+                onClick={() => handleHomeNav('metrics-section', 'Retention Metrics')}
+                className="block w-full text-left rounded-lg px-3 py-2.5 text-sm font-medium text-white hover:bg-white/10"
+              >
+                Metrics
+              </button>
+
+              <button
+                onClick={() => handleHomeNav('contact-section', 'About & Contact')}
                 className="block w-full text-left rounded-lg px-3 py-2.5 text-sm font-medium text-white hover:bg-white/10"
               >
                 About &amp; Contact

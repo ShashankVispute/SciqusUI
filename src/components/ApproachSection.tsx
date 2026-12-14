@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
+import { BendingImage } from './BendingReveal';
 
 export const ApproachSection: React.FC = () => {
   return (
@@ -54,18 +55,15 @@ export const ApproachSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Full-Bleed Grayscale Team Photo (Matches 00:05-00:06 in video) */}
+      {/* Full-Bleed Grayscale Team Photo with Bending Entrance */}
       <div className="relative h-[260px] sm:h-[380px] lg:h-[440px] w-full overflow-hidden bg-slate-900">
-        <motion.img
-          initial={{ scale: 1.06 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 1.1, ease: 'easeOut' }}
+        <BendingImage
           src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1800&q=80"
           alt="Account management team collaborating"
-          className="h-full w-full object-cover grayscale contrast-110 brightness-90"
+          className="h-full w-full"
+          imgClassName="h-full w-full object-cover grayscale contrast-110 brightness-90"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0E1015] via-transparent to-transparent opacity-60" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1015] via-transparent to-transparent opacity-60" />
       </div>
 
       {/* Dark Statement Band (Matches 00:07-00:08 in video) */}

@@ -25,43 +25,47 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
 
   return (
     <>
-      {/* Dark "Let's Talk" Section (Matches 00:27-00:28 in video) */}
+      {/* "Let's Talk" Section — Deep Indigo & Electric Cobalt Theme */}
       <section
         id="contact-section"
-        className="relative bg-[#0E1015] py-16 sm:py-24 text-white overflow-hidden"
+        className="relative bg-[#05096B] py-16 sm:py-24 text-white overflow-hidden border-t border-white/10"
       >
-        {/* Bottom-Left Electric Blue Glow */}
-        <div className="pointer-events-none absolute -bottom-24 -left-20 h-[360px] w-[480px] rounded-full bg-[#0B1CFF]/40 blur-[130px]" />
+        {/* Electric Cobalt & Cyan Atmospheric Glows */}
+        <div className="pointer-events-none absolute -bottom-24 -left-20 h-[380px] w-[520px] rounded-full bg-[#0B1CFF]/55 blur-[130px]" />
+        <div className="pointer-events-none absolute -top-24 right-0 h-[300px] w-[420px] rounded-full bg-[#1EE6D6]/12 blur-[120px]" />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left Info */}
             <div className="lg:col-span-5">
-              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+              <span className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#7AA2FF]">
+                Get In Touch
+              </span>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
                 Let&apos;s talk
               </h2>
-              <p className="mt-4 text-xs sm:text-sm leading-relaxed text-white/65 max-w-sm">
+              <p className="mt-4 text-xs sm:text-sm leading-relaxed text-white/75 max-w-sm">
                 Whether you&apos;re looking to modernize account retention or deploy self-service portals, fill out the form and our team will be happy to assist.
               </p>
 
               <div className="mt-8 space-y-2.5 text-xs sm:text-sm">
                 <a
                   href="mailto:demo@sciqus.com"
-                  className="flex items-center gap-2 text-white/85 hover:text-[#7AA2FF] transition-colors"
+                  className="flex items-center gap-2 text-white/90 hover:text-[#7AA2FF] transition-colors"
                 >
                   <span>demo@sciqus.com</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
                 <a
                   href="mailto:sales@sciqus.com"
-                  className="flex items-center gap-2 text-white/85 hover:text-[#7AA2FF] transition-colors"
+                  className="flex items-center gap-2 text-white/90 hover:text-[#7AA2FF] transition-colors"
                 >
                   <span>sales@sciqus.com</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
                 <a
                   href="mailto:hello@sciqus.com"
-                  className="flex items-center gap-2 text-white/85 hover:text-[#7AA2FF] transition-colors"
+                  className="flex items-center gap-2 text-white/90 hover:text-[#7AA2FF] transition-colors"
                 >
                   <span>hello@sciqus.com</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -72,10 +76,13 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
             {/* Right Interactive Form */}
             <div className="lg:col-span-7">
               {!sent ? (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form
+                  onSubmit={handleSubmit}
+                  className="space-y-4 rounded-sm border border-white/15 bg-[#04074F]/70 p-6 sm:p-8 backdrop-blur-sm shadow-2xl"
+                >
                   {/* Radio Selector */}
                   <div className="flex flex-wrap items-center gap-5 pb-2 text-xs">
-                    <span className="text-white/55 font-medium">I am looking for</span>
+                    <span className="text-[#7AA2FF] font-semibold">I am looking for</span>
                     {(['Account Growth', 'Portals', 'Other'] as const).map((opt) => (
                       <label
                         key={opt}
@@ -86,11 +93,11 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
                           name="topic"
                           checked={topic === opt}
                           onChange={() => setTopic(opt)}
-                          className="accent-[#0B1CFF]"
+                          className="accent-[#7AA2FF]"
                         />
                         <span
                           className={
-                            topic === opt ? 'text-white font-semibold' : 'text-white/65'
+                            topic === opt ? 'text-white font-semibold' : 'text-white/70'
                           }
                         >
                           {opt}
@@ -103,35 +110,35 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
                     required
                     type="text"
                     placeholder="Name"
-                    className="w-full rounded-sm border border-white/15 bg-white/[0.03] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-white/35 focus:border-[#0B1CFF] focus:outline-none transition-colors"
+                    className="w-full rounded-sm border border-white/20 bg-white/[0.06] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-white/45 focus:border-[#7AA2FF] focus:bg-white/[0.1] focus:outline-none transition-colors"
                   />
                   <input
                     required
                     type="email"
                     placeholder="Work Email"
-                    className="w-full rounded-sm border border-white/15 bg-white/[0.03] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-white/35 focus:border-[#0B1CFF] focus:outline-none transition-colors"
+                    className="w-full rounded-sm border border-white/20 bg-white/[0.06] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-white/45 focus:border-[#7AA2FF] focus:bg-white/[0.1] focus:outline-none transition-colors"
                   />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input
                       type="tel"
                       placeholder="Phone"
-                      className="w-full rounded-sm border border-white/15 bg-white/[0.03] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-white/35 focus:border-[#0B1CFF] focus:outline-none transition-colors"
+                      className="w-full rounded-sm border border-white/20 bg-white/[0.06] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-white/45 focus:border-[#7AA2FF] focus:bg-white/[0.1] focus:outline-none transition-colors"
                     />
                     <input
                       type="text"
                       placeholder="Company & Industry"
-                      className="w-full rounded-sm border border-white/15 bg-white/[0.03] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-white/35 focus:border-[#0B1CFF] focus:outline-none transition-colors"
+                      className="w-full rounded-sm border border-white/20 bg-white/[0.06] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-white/45 focus:border-[#7AA2FF] focus:bg-white/[0.1] focus:outline-none transition-colors"
                     />
                   </div>
                   <textarea
                     rows={3}
                     placeholder="Tell us about your account management goals..."
-                    className="w-full rounded-sm border border-white/15 bg-white/[0.03] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-white/35 focus:border-[#0B1CFF] focus:outline-none transition-colors resize-none"
+                    className="w-full rounded-sm border border-white/20 bg-white/[0.06] px-4 py-3 text-xs sm:text-sm text-white placeholder:text-white/45 focus:border-[#7AA2FF] focus:bg-white/[0.1] focus:outline-none transition-colors resize-none"
                   />
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                    <label className="inline-flex items-center gap-2 text-xs text-white/60 cursor-pointer">
-                      <input type="checkbox" className="accent-[#0B1CFF]" />
+                    <label className="inline-flex items-center gap-2 text-xs text-white/75 cursor-pointer">
+                      <input type="checkbox" className="accent-[#7AA2FF]" />
                       <span>Subscribe to Sciqus product highlights.</span>
                     </label>
 
@@ -139,7 +146,7 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
                       type="submit"
-                      className="rounded-full bg-[#0B1CFF] px-6 py-2.5 text-xs font-semibold text-white shadow-lg shadow-[#0B1CFF]/25 hover:bg-[#1E2EFF] transition-colors cursor-pointer"
+                      className="rounded-full bg-white px-6 py-2.5 text-xs font-semibold text-[#05096B] shadow-lg hover:bg-blue-50 transition-colors cursor-pointer"
                     >
                       Send message
                     </motion.button>
@@ -149,19 +156,19 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="rounded-xl border border-white/15 bg-white/[0.04] p-8 text-center"
+                  className="rounded-sm border border-white/20 bg-[#04074F]/75 p-8 text-center backdrop-blur-sm"
                 >
-                  <CheckCircle2 className="w-10 h-10 text-[#0B1CFF] mx-auto mb-3" />
+                  <CheckCircle2 className="w-10 h-10 text-[#34F5E5] mx-auto mb-3" />
                   <h3 className="font-display text-xl font-bold text-white">
                     Message Received
                   </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-white/70">
+                  <p className="mt-2 text-xs sm:text-sm text-white/80">
                     Thank you for reaching out regarding{' '}
                     <span className="text-white font-semibold">{topic}</span>. Our specialists will contact you shortly.
                   </p>
                   <button
                     onClick={() => setSent(false)}
-                    className="mt-5 rounded-full border border-white/25 px-5 py-2 text-xs font-semibold text-white hover:bg-white/10 transition-colors cursor-pointer"
+                    className="mt-5 rounded-full border border-white/30 px-5 py-2 text-xs font-semibold text-white hover:bg-white/10 transition-colors cursor-pointer"
                   >
                     Send another message
                   </button>

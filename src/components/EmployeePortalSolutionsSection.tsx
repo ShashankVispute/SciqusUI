@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { BendingImage, ChoreographedText } from './BendingReveal';
 import {
   ArrowLeft,
   ArrowRight,
@@ -236,7 +237,7 @@ export const EmployeePortalSolutionsSection: React.FC<
           </button>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7">
+            <ChoreographedText delay={0.1} className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#7AA2FF] mb-3">
                 <Plus className="w-3.5 h-3.5" />
                 <span>Sciqus Employee Portal &amp; Industry Solutions</span>
@@ -264,15 +265,16 @@ export const EmployeePortalSolutionsSection: React.FC<
                   <ArrowRight className="w-3.5 h-3.5" />
                 </motion.button>
               </div>
-            </div>
+            </ChoreographedText>
 
-            {/* Framed Workspace Photo */}
+            {/* Framed Workspace Photo with Bending Entrance */}
             <div className="lg:col-span-5">
               <div className="clip-corner-tr overflow-hidden border border-white/20 bg-white/5 shadow-2xl">
-                <img
+                <BendingImage
                   src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=85"
                   alt="Modern digital workplace collaboration"
-                  className="aspect-[16/10] w-full object-cover"
+                  imgClassName="aspect-[16/10] w-full object-cover"
+                  delay={0.2}
                 />
                 <div className="px-4 py-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.16em] text-white/80 bg-[#04075C]/80">
                   <span>Centralized Employee Workspace</span>
@@ -316,13 +318,14 @@ export const EmployeePortalSolutionsSection: React.FC<
         {/* Visual Editorial Feature Highlight */}
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-sm border border-slate-200 bg-[#F8F9FC] p-6 sm:p-10">
           <div className="lg:col-span-6 overflow-hidden rounded-sm">
-            <img
+            <BendingImage
               src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=85"
               alt="Team collaboration and training center"
-              className="aspect-[16/10] w-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+              imgClassName="aspect-[16/10] w-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+              delay={0.1}
             />
           </div>
-          <div className="lg:col-span-6">
+          <ChoreographedText delay={0.18} className="lg:col-span-6">
             <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#0B1CFF]">
               Unified Digital Workplace
             </span>
@@ -341,7 +344,7 @@ export const EmployeePortalSolutionsSection: React.FC<
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
-          </div>
+          </ChoreographedText>
         </div>
 
         {/* 9 Employee Portal Capabilities Grid */}

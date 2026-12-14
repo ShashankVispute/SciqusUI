@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
+import { BendingImage } from './BendingReveal';
 
 interface MarqueeAndPortalsProps {
   onBookDemo: (topic?: string) => void;
@@ -228,10 +229,11 @@ export const MarqueeAndPortals: React.FC<MarqueeAndPortalsProps> = ({
               className="lg:col-span-7 group cursor-pointer"
             >
               <div className="overflow-hidden rounded-sm bg-slate-100 mb-4 aspect-[16/10]">
-                <img
+                <BendingImage
                   src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
                   alt="Modern enterprise architecture"
-                  className="h-full w-full object-cover grayscale group-hover:scale-105 transition-transform duration-500"
+                  className="h-full w-full"
+                  imgClassName="h-full w-full object-cover grayscale group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
@@ -255,10 +257,12 @@ export const MarqueeAndPortals: React.FC<MarqueeAndPortalsProps> = ({
               className="lg:col-span-5 group cursor-pointer"
             >
               <div className="overflow-hidden rounded-sm bg-slate-100 mb-4 aspect-[16/10]">
-                <img
+                <BendingImage
                   src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80"
                   alt="Self-service portal workspace"
-                  className="h-full w-full object-cover grayscale group-hover:scale-105 transition-transform duration-500"
+                  className="h-full w-full"
+                  imgClassName="h-full w-full object-cover grayscale group-hover:scale-105 transition-transform duration-500"
+                  delay={0.18}
                 />
               </div>
               <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">

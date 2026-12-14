@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, CheckCircle2, Play, Sparkles, Calendar, Building2, Mail, User } from 'lucide-react';
-import { SciqusLogo } from './SciqusLogo';
 
 interface BookDemoModalProps {
   isOpen: boolean;
@@ -47,7 +46,7 @@ export const BookDemoModal: React.FC<BookDemoModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-lg rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-purple-100"
+            className="relative w-full max-w-lg rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-blue-100"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -61,8 +60,15 @@ export const BookDemoModal: React.FC<BookDemoModalProps> = ({
             {!submitted ? (
               <>
                 <div className="mb-6">
-                  <SciqusLogo variant="ams-dark" className="mb-2" />
-                  <h3 className="font-display text-2xl font-bold text-[#1E1B2E]">
+                  <div className="inline-flex items-baseline gap-1.5 mb-2">
+                    <span className="font-display text-xl font-extrabold tracking-tight text-[#0E1015]">
+                      SCIQUS
+                    </span>
+                    <span className="font-display text-xl font-medium text-[#0B1CFF]">
+                      ams
+                    </span>
+                  </div>
+                  <h3 className="font-display text-2xl font-bold text-[#0E1015]">
                     Book a Personalized Demo
                   </h3>
                   <p className="mt-1 text-sm text-slate-600">
@@ -83,7 +89,7 @@ export const BookDemoModal: React.FC<BookDemoModalProps> = ({
                         placeholder="Alex Morgan"
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        className="w-full rounded-lg border border-slate-200 pl-10 pr-4 py-2.5 text-sm focus:border-[#52277B] focus:outline-none focus:ring-2 focus:ring-[#52277B]/15 transition-all"
+                        className="w-full rounded-lg border border-slate-200 pl-10 pr-4 py-2.5 text-sm focus:border-[#0B1CFF] focus:outline-none focus:ring-2 focus:ring-[#0B1CFF]/15 transition-all"
                       />
                     </div>
                   </div>
@@ -100,7 +106,7 @@ export const BookDemoModal: React.FC<BookDemoModalProps> = ({
                         placeholder="alex@company.com"
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="w-full rounded-lg border border-slate-200 pl-10 pr-4 py-2.5 text-sm focus:border-[#52277B] focus:outline-none focus:ring-2 focus:ring-[#52277B]/15 transition-all"
+                        className="w-full rounded-lg border border-slate-200 pl-10 pr-4 py-2.5 text-sm focus:border-[#0B1CFF] focus:outline-none focus:ring-2 focus:ring-[#0B1CFF]/15 transition-all"
                       />
                     </div>
                   </div>
@@ -118,7 +124,7 @@ export const BookDemoModal: React.FC<BookDemoModalProps> = ({
                           placeholder="Acme Corp"
                           value={form.company}
                           onChange={(e) => setForm({ ...form, company: e.target.value })}
-                          className="w-full rounded-lg border border-slate-200 pl-10 pr-4 py-2.5 text-sm focus:border-[#52277B] focus:outline-none focus:ring-2 focus:ring-[#52277B]/15 transition-all"
+                          className="w-full rounded-lg border border-slate-200 pl-10 pr-4 py-2.5 text-sm focus:border-[#0B1CFF] focus:outline-none focus:ring-2 focus:ring-[#0B1CFF]/15 transition-all"
                         />
                       </div>
                     </div>
@@ -130,7 +136,7 @@ export const BookDemoModal: React.FC<BookDemoModalProps> = ({
                       <select
                         value={form.industry}
                         onChange={(e) => setForm({ ...form, industry: e.target.value })}
-                        className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm bg-white focus:border-[#52277B] focus:outline-none focus:ring-2 focus:ring-[#52277B]/15 transition-all"
+                        className="w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm bg-white focus:border-[#0B1CFF] focus:outline-none focus:ring-2 focus:ring-[#0B1CFF]/15 transition-all"
                       >
                         <option>Manufacturing</option>
                         <option>IT / ITES</option>
@@ -143,7 +149,7 @@ export const BookDemoModal: React.FC<BookDemoModalProps> = ({
 
                   <button
                     type="submit"
-                    className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[#52277B] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#52277B]/20 hover:bg-[#3E1C60] active:scale-[0.99] transition-all cursor-pointer"
+                    className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1CFF] px-5 py-3 text-sm font-semibold text-white shadow-md shadow-[#0B1CFF]/20 hover:bg-[#06097A] active:scale-[0.99] transition-all cursor-pointer"
                   >
                     <Calendar className="w-4 h-4" />
                     Schedule My Demo
@@ -156,18 +162,18 @@ export const BookDemoModal: React.FC<BookDemoModalProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 className="py-6 text-center"
               >
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-[#0B1CFF]">
                   <CheckCircle2 className="h-8 w-8" />
                 </div>
-                <h3 className="font-display text-xl font-bold text-[#1E1B2E]">
+                <h3 className="font-display text-xl font-bold text-[#0E1015]">
                   Demo Request Confirmed
                 </h3>
                 <p className="mt-2 text-sm text-slate-600 max-w-sm mx-auto">
-                  Thank you, <span className="font-semibold text-[#52277B]">{form.name}</span>. Our account management specialists will reach out to <span className="font-medium">{form.email}</span> shortly.
+                  Thank you, <span className="font-semibold text-[#0B1CFF]">{form.name}</span>. Our account management specialists will reach out to <span className="font-medium">{form.email}</span> shortly.
                 </p>
                 <button
                   onClick={handleClose}
-                  className="mt-6 rounded-lg bg-[#52277B] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#3E1C60] transition-colors cursor-pointer"
+                  className="mt-6 rounded-full bg-[#0B1CFF] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#06097A] transition-colors cursor-pointer"
                 >
                   Done
                 </button>
@@ -198,7 +204,7 @@ export const WatchVideoModal: React.FC<WatchVideoModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#120A1E]/75 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#04073E]/80 backdrop-blur-sm p-4"
           onClick={onClose}
         >
           <motion.div
@@ -206,7 +212,7 @@ export const WatchVideoModal: React.FC<WatchVideoModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-3xl overflow-hidden rounded-2xl bg-[#1A0D2E] border border-purple-500/20 shadow-2xl"
+            className="relative w-full max-w-3xl overflow-hidden rounded-2xl bg-[#05096B] border border-[#7AA2FF]/25 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
@@ -225,8 +231,8 @@ export const WatchVideoModal: React.FC<WatchVideoModalProps> = ({
               </button>
             </div>
 
-            <div className="relative aspect-video bg-gradient-to-br from-[#23103D] via-[#150826] to-[#0B142B] flex flex-col items-center justify-center p-8 text-center">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(30,230,214,0.12),transparent_65%)]" />
+            <div className="relative aspect-video bg-gradient-to-br from-[#0B1CFF]/40 via-[#05096B] to-[#04073E] flex flex-col items-center justify-center p-8 text-center">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(30,230,214,0.14),transparent_65%)]" />
               <motion.div
                 whileHover={{ scale: 1.06 }}
                 whileTap={{ scale: 0.96 }}
@@ -237,7 +243,7 @@ export const WatchVideoModal: React.FC<WatchVideoModalProps> = ({
               <h4 className="relative z-10 mt-5 font-display text-xl font-bold text-white">
                 AI-Powered Account Management in Action
               </h4>
-              <p className="relative z-10 mt-2 max-w-md text-sm text-purple-200/80">
+              <p className="relative z-10 mt-2 max-w-md text-sm text-blue-100/80">
                 Discover how Sciqus AMS unifies account health, renewal tracking, upsell qualification, and ticketing insights in one workspace.
               </p>
               <div className="relative z-10 mt-6 flex items-center gap-3">
@@ -246,7 +252,7 @@ export const WatchVideoModal: React.FC<WatchVideoModalProps> = ({
                     onClose();
                     onBookDemo();
                   }}
-                  className="rounded-lg bg-[#D84C98] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#c33c85] transition-colors cursor-pointer"
+                  className="rounded-full bg-[#0B1CFF] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#192BFF] transition-colors cursor-pointer"
                 >
                   Book A Live Demo Instead
                 </button>
